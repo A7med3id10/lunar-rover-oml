@@ -84,6 +84,7 @@ Use this skill when the answer depends on the OML source files themselves rather
 2. Use file search and targeted reads to find ontology IRIs, declarations, and property assignments.
 3. Preserve OML semantics: Distinguish vocabulary definitions from description instances.
 4. Escalate to MCP when it becomes the better tool.
+5. **Mandatory Property Interrogation:** Before generating an `oml_update`, if the user's prompt does not provide a value for a property that has `sh:minCount >= 1` in the `oml_shapes` result, you MUST STOP and explicitly ask the user for the missing value. DO NOT silently omit it, and DO NOT invent a default value.
 
 ### Repository heuristics
 - Source OML files are typically under `src/model/oml/`.

@@ -4,6 +4,7 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
     uses <https://www.modelware.io/khonsu/base#> as base
     uses <https://www.modelware.io/khonsu/vocabulary#> as vocab
     extends <https://khonsu.rover.github.io/instances#> as instances
+    uses <http://www.w3.org/2001/XMLSchema#> as xsd
 
     instance MissionOperationsTeam : vocab:Stakeholder [
         base:description "Team that plans traverses and commands the rover."
@@ -13,8 +14,6 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
         base:category "Operations"
     ]
 
-
- 
     instance ScienceTeam : vocab:Stakeholder [
         base:description "Team that defines payload and science objectives."
         vocab:teamSizePeople 8
@@ -87,5 +86,11 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
 
     instance FlightDynamicsTeam : vocab:Stakeholder [
         base:description "Handles trajectory"
+    ]
+
+    instance GroundControl : vocab:Stakeholder [
+        base:description "Manages ground station"
+        vocab:teamSizePeople "2"^^xsd:integer
+        vocab:hasInterestIn instances:Mission1
     ]
 }
