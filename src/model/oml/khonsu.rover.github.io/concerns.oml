@@ -1,9 +1,8 @@
 @dc:title "Khonsu Concerns"
-description <https://khonsu.rover.github.io/Concerns#> as concerns {
+description <https://khonsu.rover.github.io/concerns#> as concerns {
     uses <http://purl.org/dc/elements/1.1/> as dc
     uses <https://www.modelware.io/khonsu/base#> as base
     uses <https://www.modelware.io/khonsu/vocabulary#> as vocab
-    extends <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders
 
     instance ThermalSurvivalConcern : vocab:Concern [
         base:description "Protect the rover and its subsystems from extreme cold during lunar night and in permanently shadowed regions."

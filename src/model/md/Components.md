@@ -9,8 +9,6 @@ This notebook supports the development and review of the
 Khonsu rover's system decomposition.
 
 
-## Component Architecture Editor
-
 ```compose
 template: https://www.modelware.io/khonsu/components
 ```

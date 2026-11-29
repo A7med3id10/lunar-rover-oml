@@ -34,6 +34,11 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
         vocab:IsAssignedTo Stakeholder1
     ]
 
+    instance Resp4 : vocab:Responsibility [
+        base:description "Maintain safety-critical traceability, hazards, and verification evidence."
+        vocab:IsAssignedTo SafetyAndMissionAssuranceLead
+    ]
+
     instance ProjectManager : vocab:Stakeholder [
         base:description "manages the teams"
         vocab:hasInterestIn instances:Mission1
@@ -56,5 +61,19 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
         base:description "asdbdbge"
         vocab:hasInterestIn instances:Mission1
         vocab:teamSizePeople 4
+    ]
+
+    instance Stakeholder3 : vocab:Stakeholder [
+        base:description "SD"
+        vocab:hasInterestIn instances:Mission1
+        vocab:teamSizePeople 1
+    ]
+
+    instance SafetyAndMissionAssuranceLead : vocab:Stakeholder [
+        base:description "Lead that maintains safety-critical traceability, hazards, mitigations, and verification evidence."
+        vocab:teamSizePeople 1
+        vocab:IsResponsibleFor Resp4
+        vocab:hasInterestIn instances:SouthPoleTraverse
+        base:category "Safety"
     ]
 }
