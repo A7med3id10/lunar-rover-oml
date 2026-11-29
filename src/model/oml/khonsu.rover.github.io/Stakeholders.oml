@@ -15,7 +15,7 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
 
     instance ScienceTeam : vocab:Stakeholder [
         base:description "Team that defines payload and science objectives."
-        vocab:teamSizePeople 5
+        vocab:teamSizePeople 8
         vocab:hasInterestIn instances:SouthPoleTraverse
         base:category "Science"
     ]
@@ -36,6 +36,11 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
 
     instance Resp4 : vocab:Responsibility [
         base:description "Maintain safety-critical traceability, hazards, and verification evidence."
+        vocab:IsAssignedTo SafetyAndMissionAssuranceLead
+    ]
+
+    instance Resp5 : vocab:Responsibility [
+        base:description "asd"
         vocab:IsAssignedTo SafetyAndMissionAssuranceLead
     ]
 
@@ -73,7 +78,12 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
         base:description "Lead that maintains safety-critical traceability, hazards, mitigations, and verification evidence."
         vocab:teamSizePeople 1
         vocab:IsResponsibleFor Resp4
+        vocab:IsResponsibleFor Resp5
         vocab:hasInterestIn instances:SouthPoleTraverse
         base:category "Safety"
+    ]
+
+    instance FlightDynamicsTeam : vocab:Stakeholder [
+        base:description "Handles trajectory"
     ]
 }

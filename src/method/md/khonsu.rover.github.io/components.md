@@ -1,6 +1,6 @@
 ---
 template:
-  id: https://www.modelware.io/khonsu/components
+  id: https://khonsu.rover.github.io/components
   name: "Lunar Rover Components"
   rank: 0
   expose:

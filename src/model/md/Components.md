@@ -10,7 +10,7 @@ Khonsu rover's system decomposition.
 
 
 ```compose
-template: https://www.modelware.io/khonsu/components
+template: https://khonsu.rover.github.io/components
 ```
 
 ## Design Considerations
