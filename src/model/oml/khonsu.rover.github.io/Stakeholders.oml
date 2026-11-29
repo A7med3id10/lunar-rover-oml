@@ -12,7 +12,7 @@ description <https://khonsu.rover.github.io/Stakeholders#> as Stakeholders {
         vocab:hasInterestIn instances:SouthPoleTraverse
         base:category "Operations"
     ]
-
+ 
     instance ScienceTeam : vocab:Stakeholder [
         base:description "Team that defines payload and science objectives."
         vocab:teamSizePeople 8
