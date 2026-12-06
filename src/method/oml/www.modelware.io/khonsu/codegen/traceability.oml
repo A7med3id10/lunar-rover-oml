@@ -1,0 +1,198 @@
+description <https://www.modelware.io/khonsu/codegen/traceability#> as traceability {
+
+	uses <http://opencaesar.io/codegen#> as codegen
+
+    instance RequirementsTraceabilitySpec : codegen:Spec [
+        codegen:construct """
+            PREFIX codegen:   <http://opencaesar.io/codegen#>
+            PREFIX base:      <https://www.modelware.io/khonsu/base#>
+            PREFIX khonsu:    <https://www.modelware.io/khonsu/vocabulary#>
+            PREFIX rtm:       <https://www.modelware.io/khonsu/rtm#>
+            PREFIX templates: <https://www.modelware.io/khonsu/codegen/traceability#>
+
+            CONSTRUCT {
+                ?file a codegen:File ;
+                    codegen:path "${path}/RequirementsTraceabilityMatrix.md" ;
+                    codegen:template templates:RequirementsTraceabilityTemplate ;
+                    codegen:root ?matrix .
+
+                ?matrix a rtm:Matrix ;
+                    rtm:requirement ?req ;
+                    rtm:group ?group ;
+                    rtm:statusGroup ?statusGroup ;
+                    rtm:typeGroup ?typeGroup .
+
+                ?req a rtm:Requirement ;
+                    rtm:id ?id ;
+                    rtm:text ?text ;
+                    rtm:priority ?priority ;
+                    rtm:status ?status ;
+                    rtm:type ?type ;
+                    rtm:rationale ?rationale ;
+                    rtm:method ?method ;
+                    rtm:criteria ?criteria ;
+                    rtm:allocationKind ?allocKind ;
+                    rtm:mission ?mission ;
+                    rtm:capability ?cap ;
+                    rtm:verification ?ver .
+
+                ?mission rtm:name ?missionName .
+                ?cap rtm:name ?capName .
+
+                ?ver rtm:name ?verName ;
+                    rtm:description ?verDesc ;
+                    rtm:status ?verStatus ;
+                    rtm:evidence ?ev .
+                ?ev rtm:name ?evName .
+
+                ?group rtm:name ?groupName ;
+                    rtm:requirement ?req .
+                ?statusGroup rtm:name ?statusName ;
+                    rtm:requirement ?req .
+                ?typeGroup rtm:name ?typeName ;
+                    rtm:requirement ?req .
+            }
+            WHERE {
+                BIND(IRI("urn:file") AS ?file)
+                BIND(IRI("urn:rtm:matrix") AS ?matrix)
+
+                {
+                    # Core attributes (ID falls back to the instance name)
+                    ?req a khonsu:Requirement .
+                    BIND(REPLACE(STR(?req), "^.*[/#]", "") AS ?localName)
+                    OPTIONAL { ?req khonsu:requirementId ?rid }
+                    BIND(COALESCE(?rid, ?localName) AS ?id)
+                    OPTIONAL { ?req base:description ?text }
+                    OPTIONAL { ?req base:priority ?priority }
+                    OPTIONAL { ?req khonsu:requirementStatus ?status }
+                    OPTIONAL { ?req khonsu:requirementType ?type }
+                    OPTIONAL { ?req khonsu:requirementRationale ?rationale }
+                    OPTIONAL { ?req khonsu:verificationMethod ?method }
+                    OPTIONAL { ?req khonsu:verificationCriteria ?criteria }
+                }
+                UNION
+                {
+                    # Missions that pursue the requirement (either direction)
+                    ?req a khonsu:Requirement .
+                    { ?req khonsu:isPursuedBy ?mission } UNION { ?mission khonsu:pursues ?req }
+                    BIND(REPLACE(STR(?mission), "^.*[/#]", "") AS ?missionName)
+                }
+                UNION
+                {
+                    # Capabilities that satisfy the requirement (either direction)
+                    ?req a khonsu:Requirement .
+                    { ?req khonsu:isSatisfiedBy ?cap } UNION { ?cap khonsu:satisfies ?req }
+                    BIND(REPLACE(STR(?cap), "^.*[/#]", "") AS ?capName)
+                }
+                UNION
+                {
+                    # Verification activities, their status and evidence
+                    ?req a khonsu:Requirement .
+                    { ?req khonsu:isVerifiedBy ?ver } UNION { ?ver khonsu:verifies ?req }
+                    BIND(REPLACE(STR(?ver), "^.*[/#]", "") AS ?verName)
+                    OPTIONAL { ?ver base:description ?verDesc }
+                    OPTIONAL { ?ver khonsu:verificationStatus ?verStatus }
+                    OPTIONAL {
+                        { ?ver khonsu:producesEvidence ?ev } UNION { ?ev khonsu:isProducedBy ?ver }
+                        BIND(REPLACE(STR(?ev), "^.*[/#]", "") AS ?evName)
+                    }
+                }
+                UNION
+                {
+                    # Allocation: direct (allocatedTo) or derived (satisfying capability -> implementing subsystem)
+                    ?req a khonsu:Requirement .
+                    OPTIONAL { { ?req khonsu:allocatedTo ?direct } UNION { ?direct khonsu:isAllocatedFrom ?req } }
+                    OPTIONAL {
+                        { ?req khonsu:isSatisfiedBy ?acap } UNION { ?acap khonsu:satisfies ?req }
+                        { ?acap khonsu:implementedBy ?derived } UNION { ?derived khonsu:implements ?acap }
+                    }
+                    BIND(COALESCE(?direct, ?derived) AS ?allocEl)
+                    BIND(IF(BOUND(?direct), "direct", IF(BOUND(?derived), "derived", "none")) AS ?allocKind)
+                    BIND(IF(BOUND(?allocEl), REPLACE(STR(?allocEl), "^.*[/#]", ""), "Unallocated") AS ?groupName)
+                    BIND(IRI(CONCAT("urn:rtm:group:", ENCODE_FOR_URI(?groupName))) AS ?group)
+                }
+                UNION
+                {
+                    # Group by verification status
+                    ?req a khonsu:Requirement .
+                    OPTIONAL {
+                        { ?req khonsu:isVerifiedBy ?v2 } UNION { ?v2 khonsu:verifies ?req }
+                        OPTIONAL { ?v2 khonsu:verificationStatus ?vs2 }
+                    }
+                    BIND(IF(BOUND(?v2), COALESCE(STR(?vs2), "Status not set"), "No verification activity") AS ?statusName)
+                    BIND(IRI(CONCAT("urn:rtm:status:", ENCODE_FOR_URI(?statusName))) AS ?statusGroup)
+                }
+                UNION
+                {
+                    # Group by requirement type
+                    ?req a khonsu:Requirement .
+                    OPTIONAL { ?req khonsu:requirementType ?t }
+                    BIND(COALESCE(STR(?t), "Unspecified") AS ?typeName)
+                    BIND(IRI(CONCAT("urn:rtm:type:", ENCODE_FOR_URI(?typeName))) AS ?typeGroup)
+                }
+            }
+        """
+        codegen:parameter "path"
+    ]
+
+    instance RequirementsTraceabilityTemplate : codegen:Template [
+        codegen:body """
+            {%- set matrix = object(file, "codegen:root") -%}
+            {%- set reqs = objects(matrix, "rtm:requirement") -%}
+            {%- set groups = objects(matrix, "rtm:group") -%}
+            {%- set statusGroups = objects(matrix, "rtm:statusGroup") -%}
+            {%- set typeGroups = objects(matrix, "rtm:typeGroup") -%}
+            # Requirements Traceability Matrix
+
+            > Generated from the model by the Khonsu Requirements Traceability generator. Do not edit by hand: change the model and regenerate.
+
+            ## Summary
+
+            **Total requirements:** {{ reqs.length }}
+
+            | Allocated element | Requirements |
+            |---|---|
+            {%- for g in groups %}
+            | {{ object(g, "rtm:name") }} | {{ objects(g, "rtm:requirement").length }} |
+            {%- endfor %}
+
+            | Verification status | Requirements |
+            |---|---|
+            {%- for s in statusGroups %}
+            | {{ object(s, "rtm:name") }} | {{ objects(s, "rtm:requirement").length }} |
+            {%- endfor %}
+
+            | Requirement type | Requirements |
+            |---|---|
+            {%- for t in typeGroups %}
+            | {{ object(t, "rtm:name") }} | {{ objects(t, "rtm:requirement").length }} |
+            {%- endfor %}
+
+            ## Traceability by allocated element
+
+            Allocation basis: **direct** = asserted with allocatedTo; **derived** = satisfying capability implemented by a subsystem; **none** = not traced.
+            {% for g in groups %}
+            ### {{ object(g, "rtm:name") }}
+
+            | ID | Requirement | Priority | Status | Type | Allocation basis | Missions | Satisfied by | Verification method | Verification activities | Evidence |
+            |---|---|---|---|---|---|---|---|---|---|---|
+            {%- for r in objects(g, "rtm:requirement") %}
+            | {{ object(r, "rtm:id") }} | {{ object(r, "rtm:text") or "TBD" }} | {{ object(r, "rtm:priority") or "TBD" }} | {{ object(r, "rtm:status") or "TBD" }} | {{ object(r, "rtm:type") or "TBD" }} | {{ object(r, "rtm:allocationKind") or "none" }} | {% for m in objects(r, "rtm:mission") %}{{ object(m, "rtm:name") }}{% if not loop.last %}, {% endif %}{% else %}TBD{% endfor %} | {% for c in objects(r, "rtm:capability") %}{{ object(c, "rtm:name") }}{% if not loop.last %}, {% endif %}{% else %}TBD{% endfor %} | {{ object(r, "rtm:method") or "TBD" }} | {% for v in objects(r, "rtm:verification") %}{{ object(v, "rtm:name") }} ({{ object(v, "rtm:status") or "status TBD" }}){% if not loop.last %}<br>{% endif %}{% else %}None{% endfor %} | {% for v in objects(r, "rtm:verification") %}{% for e in objects(v, "rtm:evidence") %}{{ object(e, "rtm:name") }} {% endfor %}{% endfor %} |
+            {%- endfor %}
+            {% endfor %}
+
+            ## Verification details
+            {% for r in reqs %}
+            ### {{ object(r, "rtm:id") }}
+
+            - **Rationale:** {{ object(r, "rtm:rationale") or "TBD" }}
+            - **Verification criteria:** {{ object(r, "rtm:criteria") or "TBD" }}
+            {%- for v in objects(r, "rtm:verification") %}
+            - **{{ object(v, "rtm:name") }}** ({{ object(v, "rtm:status") or "status TBD" }}): {{ object(v, "rtm:description") or "No description" }}
+            {%- else %}
+            - **Gap:** no verification activity is linked to this requirement.
+            {%- endfor %}
+            {% endfor %}
+        """
+    ]
+}

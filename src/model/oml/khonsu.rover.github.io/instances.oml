@@ -56,6 +56,10 @@ instance AutonomousNavigationRequirement : vocab:Requirement [
     base:priority "High"
     vocab:maturityLevel "Draft"
     vocab:requirementStatus "Proposed"
+    vocab:requirementId "REQ-NAV-000"
+    vocab:requirementType "Functional"
+    vocab:verificationMethod "Test"
+    vocab:allocatedTo NavigationSubsystem
 ]
 
 instance MobilityRequirement : vocab:Requirement [
@@ -63,6 +67,10 @@ instance MobilityRequirement : vocab:Requirement [
     base:priority "High"
     vocab:maturityLevel "Draft"
     vocab:requirementStatus "Proposed"
+    vocab:requirementId "REQ-MOB-000"
+    vocab:requirementType "Performance"
+    vocab:verificationMethod "Test"
+    vocab:allocatedTo MobilitySubsystem
 ]
 
 instance NavVerification : vocab:VerificationActivity [
