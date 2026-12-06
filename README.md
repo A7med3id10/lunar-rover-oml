@@ -86,11 +86,27 @@ The instance model demonstrates an initial traceability chain from the top-level
 
 | Model layer | File |
 |---|---|
-| Base vocabulary | [`src/method/www.modelware.io/khonsu/base.oml`](src/method/www.modelware.io/khonsu/base.oml) |
-| Rover vocabulary | [`src/method/www.modelware.io/khonsu/vocabulary.oml`](src/method/www.modelware.io/khonsu/vocabulary.oml) |
-| Vocabulary bundle | [`src/method/www.modelware.io/khonsu/bundle.oml`](src/method/www.modelware.io/khonsu/bundle.oml) |
+| Base vocabulary | [`src/method/oml/www.modelware.io/khonsu/base.oml`](src/method/oml/www.modelware.io/khonsu/base.oml) |
+| Rover vocabulary | [`src/method/oml/www.modelware.io/khonsu/vocabulary.oml`](src/method/oml/www.modelware.io/khonsu/vocabulary.oml) |
+| Vocabulary bundle | [`src/method/oml/www.modelware.io/khonsu/bundle.oml`](src/method/oml/www.modelware.io/khonsu/bundle.oml) |
 | Rover instance description | [`src/model/oml/khonsu.rover.github.io/instances.oml`](src/model/oml/khonsu.rover.github.io/instances.oml) |
 | Description bundle | [`src/model/oml/khonsu.rover.github.io/bundle.oml`](src/model/oml/khonsu.rover.github.io/bundle.oml) |
+
+## 📦 Method package
+
+The `@modelware/khonsu-method` package contains the Khonsu base and rover vocabularies, Markdown editor templates, and the requirements traceability generator in [`src/method/oml/www.modelware.io/khonsu/codegen/traceability.oml`](src/method/oml/www.modelware.io/khonsu/codegen/traceability.oml). Project-specific model descriptions under `src/model` are not part of the method package.
+
+Pack the method package:
+
+```sh
+oml pack
+```
+
+Publish it to a local Verdaccio registry:
+
+```sh
+oml publish -r http://localhost:4873
+```
 
 The description keeps its original namespace and imports; the description bundle includes it and uses the vocabulary bundle.
 

@@ -1,0 +1,6 @@
+build/dist
+build/owl
+build/web
+node_modules
+deps
+.DS_Store

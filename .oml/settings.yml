@@ -18,12 +18,12 @@ sources:
 #  port: 8080
 
 # packing settings
-# pack:
-#   - include: [src/method]
+pack:
+  - include: [src/method]
 
 # oml-cli parameter defaults
-#defaults:
- # export: -o build/owl
-  #reason: -o build/owl -t
-  # render: -m src/model/md -b build/web -c src/model/oml/khonsu/bundle.oml
-  #pack: -o build/dist
+defaults:
+  export: -o build/owl
+  reason: -o build/owl -t
+  render: -m src/model/md -b build/web -c src/model/oml/khonsu.rover.github.io/bundle.oml
+  pack: -o build/dist
