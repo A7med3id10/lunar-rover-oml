@@ -22,7 +22,7 @@ jobs:
 
       - name: Check OML source files exist
         run: |
-          test -d src/model/oml
+          test -d src/model/oml_invalid
           test -n "$(find src/model/oml -name '*.oml' -print -quit)"
 
       - name: Check project configuration
