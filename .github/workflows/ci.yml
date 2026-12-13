@@ -51,5 +51,5 @@ jobs:
 
       - name: Check reasoning configuration
         run: |
-          grep -q "invalid-reasoning-setting:" .oml/settings.yml
+          grep -q "reason:" .oml/settings.yml
           echo "Reasoning configuration found."
