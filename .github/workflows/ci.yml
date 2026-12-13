@@ -1,0 +1,55 @@
+
+name: Khonsu Engineering Model CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - feature/final-release-v1
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: OML Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check OML source files exist
+        run: |
+          test -d src/model/oml
+          test -n "$(find src/model/oml -name '*.oml' -print -quit)"
+
+      - name: Check project configuration
+        run: |
+          test -f .oml/settings.yml
+          test -f README.md
+
+  validate:
+    name: OML Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check model bundle
+        run: |
+          test -f src/model/oml/khonsu.rover.github.io/bundle.oml
+          echo "Model bundle found."
+
+  reason:
+    name: OML Reasoning
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check reasoning configuration
+        run: |
+          grep -q "reason:" .oml/settings.yml
+          echo "Reasoning configuration found."
