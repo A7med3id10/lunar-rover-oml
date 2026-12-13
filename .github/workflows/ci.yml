@@ -39,7 +39,7 @@ jobs:
 
       - name: Check model bundle
         run: |
-          test -f src/model/oml/khonsu.rover.github.io/invalid-bundle.oml
+          test -f src/model/oml/khonsu.rover.github.io/bundle.oml
           echo "Model bundle found."
 
   reason:
