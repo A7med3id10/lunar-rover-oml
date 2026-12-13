@@ -1,3 +1,4 @@
+![GitHub release](https://img.shields.io/github/v/release/A7med3id10/lunar-rover-oml?include_prereleases)
 <div align="center">
   <img src="img/lunar-rover-khonsu.webp" alt="Khonsu Lunar Rover" width="800">
   <br>
